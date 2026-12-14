@@ -69,6 +69,7 @@ public class studentTracker
         try                                                                   
         {
             grade = input.nextInt();
+            input.nextLine(); 
         }
         catch (InputMismatchException e)                                      
         {
