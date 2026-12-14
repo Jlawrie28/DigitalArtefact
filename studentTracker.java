@@ -168,15 +168,19 @@ public class studentTracker
             input.nextLine();
             String name = input.nextLine();
 
+          boolean found = false;
             for(int i = 0; i<studentCount; i++)
             {
                 if(students[i].name.equalsIgnoreCase(name))
                 {
                     students[i].displayStudent();
-                    return;
+                    found = true;
                 }
             }
-            System.out.println("Student not Found");
+            if(!found)
+            {
+                System.out.println("Student not Found");
+            }
         }
     
     
