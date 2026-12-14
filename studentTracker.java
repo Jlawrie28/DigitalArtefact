@@ -1,49 +1,7 @@
 import java.util.InputMismatchException;
 import java.util.Scanner;
 
-class Student
-{
-    String name;
-    int grade;
-
-    public Student(String name, int grade)
-    {
-        //object
-        this.name = name;
-        this.grade = grade;
-    }
-
-    //method
-    public void displayStudent()
-    {
-        System.out.println(name + " - " + grade + "("+ letterGrade()+")");
-    }
-    public String letterGrade()
-    {
-        if(grade>=70)
-        {
-            return "A";
-        }
-        else if(grade>=60)
-        {
-            return "B";
-        }
-        else if (grade>=50)
-        {
-            return "C";
-        }
-        else if(grade>=40)
-        {
-            return "D";
-        }
-        else
-        {
-            return "F";
-        }
-    }
-}
-
-public class studentTracker
+public class StudentTracker
 {
     public static int addStudent(Student[] students, int studentCount, Scanner input)//Method that is case 1
     {
@@ -103,7 +61,7 @@ public class studentTracker
         int total = 0;
         for(int i=0; i<studentCount; i++)
         {
-            total = total + students[i].grade;
+            total = total + students[i].getGrade();
         }
         return(double) total/studentCount;
     }
@@ -113,7 +71,7 @@ public class studentTracker
         Student highest = students[0];
         for(int i = 1; i<studentCount; i++)
         {
-            if(students[i].grade > highest.grade)
+            if(students[i].getGrade() > highest.getGrade())
             {
                 highest = students[i];
             }
@@ -137,7 +95,7 @@ public class studentTracker
         int position = -1;
         for(int i=0; i<studentCount; i++)
         {
-            if(students[i].name.equalsIgnoreCase(name))
+            if(students[i].getName().equalsIgnoreCase(name))
             {
                 position =i;
                 break;
@@ -171,7 +129,7 @@ public class studentTracker
           boolean found = false;
             for(int i = 0; i<studentCount; i++)
             {
-                if(students[i].name.equalsIgnoreCase(name))
+                if(students[i].getName().equalsIgnoreCase(name))
                 {
                     students[i].displayStudent();
                     found = true;
@@ -256,9 +214,9 @@ public class studentTracker
                         break;
                     }
                     Student highest = findHighest(students, studentCount);
-                    System.out.println("Highest grade: " + highest.grade);
+                    System.out.println("Highest grade: " + highest.getGrade());
                     System.out.println("Letter grade: " + highest.letterGrade());
-                    System.out.println(highest.name + " achieved this grade"); 
+                    System.out.println(highest.getName() + " achieved this grade"); 
 
                     break;
 
