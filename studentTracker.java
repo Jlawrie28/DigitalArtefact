@@ -55,8 +55,14 @@ public class studentTracker
 
         System.out.println("Add Student");
         System.out.println("Enter student name:");
-        input.nextLine(); // clear the leftover Enter from the menu choice   
-        String name = input.nextLine();                                        
+        input.nextLine();   
+        String name = input.nextLine();     
+        
+        if(name.trim().isEmpty())
+            {
+            System.out.println("Name cannot be blank. Student not added.");
+            return studentCount;
+            }
 
         System.out.println("Enter student Grade:");
         int grade;                                                            
@@ -246,7 +252,8 @@ public class studentTracker
                     }
                     Student highest = findHighest(students, studentCount);
                     System.out.println("Highest grade: " + highest.grade);
-                    System.out.println("Letter grade: " + highest.letterGrade()); 
+                    System.out.println("Letter grade: " + highest.letterGrade());
+                    System.out.println(highest.name + " achieved this grade"); 
 
                     break;
 
