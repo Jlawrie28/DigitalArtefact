@@ -1,9 +1,9 @@
 import java.util.InputMismatchException;
 import java.util.Scanner;
 
-public class StudentTracker
+public class StudentTracker //runs menu and gets inputs
 {
-    public static int addStudent(Student[] students, int studentCount, Scanner input)//Method that is case 1
+    public static int addStudent(Student[] students, int studentCount, Scanner input)//Method for case 1, adds student and their grade
     {
         if(studentCount == students.length)
         {
@@ -13,10 +13,10 @@ public class StudentTracker
 
         System.out.println("Add Student");
         System.out.println("Enter student name:");
-        input.nextLine();   
-        String name = input.nextLine();     
+        input.nextLine();   //clears leftover inputs from menu
+        String name = input.nextLine();     //this allows names with spaces to work
         
-        if(name.trim().isEmpty())
+        if(name.trim().isEmpty()) //stops names being blank
             {
             System.out.println("Name cannot be blank. Student not added.");
             return studentCount;
@@ -27,11 +27,11 @@ public class StudentTracker
         try                                                                   
         {
             grade = input.nextInt();
-            input.nextLine(); 
+            input.nextLine();  //gets rid of anything types after grade
         }
-        catch (InputMismatchException e)                                      
+        catch (InputMismatchException e)   //ensures grade is a number                                  
         {
-            input.nextLine();
+            input.nextLine(); //clears leftover inputs 
             System.out.println("Grade must be a whole number. Student not added.");
             return studentCount;
         }
@@ -44,10 +44,10 @@ public class StudentTracker
 
         students[studentCount] = new Student(name,grade);
         System.out.println("Student added successfully");
-        return studentCount +1;
+        return studentCount +1; //returns new count
     }
 
-    public static void viewStudents(Student[] students, int studentCount)//case 2 method
+    public static void viewStudents(Student[] students, int studentCount)//case 2 method, showing all students
     {
         System.out.println("View students");
         for(int i = 0; i<studentCount; i++)
@@ -56,7 +56,7 @@ public class StudentTracker
         }
     }
 
-    public static double calculateAverage (Student[]students, int studentCount) //method that in inside case 3
+    public static double calculateAverage (Student[]students, int studentCount) //method for case 3, caclulating average grades from all students
     {
         int total = 0;
         for(int i=0; i<studentCount; i++)
@@ -66,7 +66,7 @@ public class StudentTracker
         return(double) total/studentCount;
     }
 
-    public static Student findHighest(Student[] students, int studentCount) // mothod for case 4 
+    public static Student findHighest(Student[] students, int studentCount) // method for case 4, finding the highest of all grades.
     {
         Student highest = students[0];
         for(int i = 1; i<studentCount; i++)
@@ -79,7 +79,7 @@ public class StudentTracker
         return highest;
     }
 
-    public static int removeStudent(Student[] students, int studentCount, Scanner input) //method for case 5 
+    public static int removeStudent(Student[] students, int studentCount, Scanner input) //method for case 5, removing a student.
     {
         if(studentCount == 0)
         {
@@ -87,12 +87,12 @@ public class StudentTracker
             return studentCount;
         }
         System.out.println("Remove a Student");
-        viewStudents(students, studentCount);
+        viewStudents(students, studentCount); //shows list first to pick who you want to remove
         System.out.println("Enter the name of the Student you want to remove");
-        input.nextLine();
+        input.nextLine(); //clears leftover from the menu
         String name = input.nextLine();
 
-        int position = -1;
+        int position = -1; //if its not found yet then it will minus 1
         for(int i=0; i<studentCount; i++)
         {
             if(students[i].getName().equalsIgnoreCase(name))
@@ -106,15 +106,15 @@ public class StudentTracker
             System.out.println("Student not found");
             return studentCount;
         }
-        for(int i = position; i< studentCount - 1; i++)
+        for(int i = position; i< studentCount - 1; i++) //everyone afterthe person removed goes back one to fill the gap
         {
             students[i] = students[i+1];
         }
-        students[studentCount - 1] = null;
+        students[studentCount - 1] = null; //clears the spacd
         System.out.println("Student removed succesfully");
         return studentCount -1;
     }
-    public static void searchStudent(Student[] students, int studentCount, Scanner input) //method for case 6
+    public static void searchStudent(Student[] students, int studentCount, Scanner input) //method for case 6, for searchign student
         {
             if(studentCount == 0)
             {
@@ -126,7 +126,7 @@ public class StudentTracker
             input.nextLine();
             String name = input.nextLine();
 
-          boolean found = false;
+          boolean found = false; //checks if the name matches
             for(int i = 0; i<studentCount; i++)
             {
                 if(students[i].getName().equalsIgnoreCase(name))
@@ -153,12 +153,12 @@ public class StudentTracker
         students[2] = new Student("Finn", 67); 
 
         Scanner input = new Scanner(System.in);
-        int choice = 0;
+        int choice = 0; //starts loop at 0
 
         try
         {
 
-        while (choice != 7)
+        while (choice != 7) //keeps looping until 7 is chosen
         {
             System.out.println();
             System.out.println("What would you like to do?");
@@ -176,9 +176,9 @@ public class StudentTracker
             {
                 choice = input.nextInt();
             }
-            catch (InputMismatchException e)
+            catch (InputMismatchException e) //checking for if there is letters ans not number
             {
-                input.nextLine();
+                input.nextLine(); //clears leftover so it doesnt loop forever
                 choice = 0;
             }
 
@@ -208,7 +208,7 @@ public class StudentTracker
                 case 4:
 
                     System.out.println("Find Highest Grade");
-                    if (studentCount == 0)                        
+                    if (studentCount == 0)   //no highest if there is no students                      
                     {
                         System.out.println("No students yet");
                         break;
@@ -233,7 +233,7 @@ public class StudentTracker
                     System.out.println("Goodbye!");
                     break;
 
-                default:
+                default: //for anything that isnt 1-7
 
                     System.out.println("Invalid choice");
             }
@@ -241,7 +241,7 @@ public class StudentTracker
     }
     finally
     {
-        input.close();
+        input.close(); //always runs at end
     }
     }
 }

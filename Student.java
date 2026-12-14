@@ -1,16 +1,15 @@
-public class Student
+public class Student //stores a student, name and grade are private so they cant be changed
 {
     private String name;
     private int grade;
 
     public Student(String name, int grade)
     {
-        //object
         this.name = name;
         this.grade = grade;
     }
 
-    public String getName()
+    public String getName() //getter so that other classed can read name/grade
     {
         return name;
     }
@@ -20,12 +19,11 @@ public class Student
         return grade;
     }
 
-    //method
-    public void displayStudent()
+    public void displayStudent()//prints the student name
     {
         System.out.println(name + " - " + grade + "("+ letterGrade()+")");
     }
-    public String letterGrade()
+    public String letterGrade() //this works out the lettered grade, from top to bottom
     {
         if(grade>=70)
         {
